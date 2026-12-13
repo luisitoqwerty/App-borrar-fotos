@@ -227,7 +227,7 @@ final class PhotoStore {
         let assets = list.map(\.asset) as NSArray
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                PHAssetChange.deleteAssets(assets)
+                PHAssetChangeRequest.deleteAssets(assets)
             }
         } catch {
             return 0
