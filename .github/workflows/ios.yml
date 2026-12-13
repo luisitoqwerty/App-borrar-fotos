@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Descargar el proyecto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Versión de Xcode
         run: xcodebuild -version
@@ -26,6 +26,7 @@ jobs:
       - name: Compilar (sin firmar)
         working-directory: ios
         run: |
+          set -o pipefail
           xcodebuild \
             -project LimpiaFotos.xcodeproj \
             -target LimpiaFotos \
@@ -35,7 +36,23 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee build.log
+
+      # Si falla, los errores salen resumidos en "Summary" y como anotaciones
+      # (se ven sin iniciar sesión cuando el repositorio es público).
+      - name: Mostrar errores
+        if: failure()
+        working-directory: ios
+        run: |
+          {
+            echo "## Errores de compilación"
+            echo '```'
+            grep -E "error:|\*\* BUILD FAILED" build.log | sort -u | head -60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -E "error:" build.log | sort -u | head -10 | while IFS= read -r line; do
+            echo "::error::${line}"
+          done || true
 
       - name: Empaquetar LimpiaFotos.ipa
         working-directory: ios
