@@ -1,0 +1,53 @@
+# Compila la app de iPhone en un Mac de GitHub y deja el archivo LimpiaFotos.ipa
+# para descargarlo (pestaña Actions › la ejecución › Artifacts).
+# El .ipa sale sin firmar: Sideloadly lo firma con tu cuenta de Apple al instalarlo.
+name: Compilar app de iPhone
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  # Botón "Run workflow" para compilar a mano.
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v4
+
+      - name: Versión de Xcode
+        run: xcodebuild -version
+
+      - name: Compilar (sin firmar)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project LimpiaFotos.xcodeproj \
+            -target LimpiaFotos \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Empaquetar LimpiaFotos.ipa
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/LimpiaFotos.app Payload/
+          zip -qry LimpiaFotos.ipa Payload
+          ls -lh LimpiaFotos.ipa
+
+      - name: Subir el .ipa para descargarlo
+        uses: actions/upload-artifact@v4
+        with:
+          name: LimpiaFotos-ipa
+          path: ios/LimpiaFotos.ipa
+          retention-days: 30

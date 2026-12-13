@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono: trituradora de papel haciendo tiras una foto. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.9"
+        android:scaleY="0.9">
+
+        <!-- Foto entrando por arriba: marco blanco, cielo, sol y montañas -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M37,22h34a2,2 0,0 1,2 2v26h-38v-26a2,2 0,0 1,2 -2z" />
+        <path
+            android:fillColor="#64B5F6"
+            android:pathData="M38,25h32v25h-32z" />
+        <path
+            android:fillColor="#FFD54F"
+            android:pathData="M59.5,31a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0z" />
+        <path
+            android:fillColor="#66BB6A"
+            android:pathData="M38,50V43l8,-8 6,6 7,-7 11,11v5z" />
+
+        <!-- Cuerpo de la trituradora -->
+        <path
+            android:fillColor="#ECEFF1"
+            android:pathData="M30,48h48a4,4 0,0 1,4 4v14a4,4 0,0 1,-4 4h-48a4,4 0,0 1,-4 -4v-14a4,4 0,0 1,4 -4z" />
+        <path
+            android:fillColor="#CFD8DC"
+            android:pathData="M26,63h56v3a4,4 0,0 1,-4 4h-48a4,4 0,0 1,-4 -4z" />
+        <!-- Rejilla y piloto rojo -->
+        <path
+            android:fillColor="#B0BEC5"
+            android:pathData="M32,54h12v2h-12zM32,58h8v2h-8z" />
+        <path
+            android:fillColor="#E53935"
+            android:pathData="M73,56a2,2 0,1 1,4 0a2,2 0,1 1,-4 0z" />
+        <!-- Ranura por donde entra la foto -->
+        <path
+            android:fillColor="#263238"
+            android:pathData="M32,46.5h44a1.5,1.5 0,0 1,0 3h-44a1.5,1.5 0,0 1,0 -3z" />
+
+        <!-- Tiras de la foto saliendo por abajo -->
+        <path
+            android:fillColor="#64B5F6"
+            android:pathData="M37,70h4v3h-4zM43,70h4v5h-4zM49,70h4v2h-4zM55,70h4v4h-4zM61,70h4v2h-4zM67,70h4v5h-4z" />
+        <path
+            android:fillColor="#66BB6A"
+            android:pathData="M37,73h4v8h-4zM43,75h4v9h-4zM49,72h4v10h-4zM55,74h4v10h-4zM61,72h4v9h-4zM67,75h4v8h-4z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M37,81h4v2h-4zM43,84h4v2h-4zM49,82h4v2h-4zM55,84h4v2h-4zM61,81h4v2h-4zM67,83h4v2h-4z" />
+    </group>
+</vector>
